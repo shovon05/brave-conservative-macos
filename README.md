@@ -1,56 +1,72 @@
 # Brave Conservative for macOS
 
 <p align="center">
-  <strong>A conservative, privacy-focused Brave Browser configuration for macOS.</strong>
+  <strong>A conservative Brave Browser debloat and privacy-configuration profile for macOS.</strong>
 </p>
 
 <p align="center">
   <strong>Disable what you don't use. Keep what you do.</strong>
 </p>
 
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#what-this-profile-changes">Policies</a> ·
+  <a href="#safety-and-data">Safety</a> ·
+  <a href="#updating-brave">Updates</a>
+</p>
+
 ---
 
 ## Overview
 
-**Brave Conservative for macOS** is a macOS configuration profile designed to selectively disable unnecessary Brave and Chromium features without modifying the Brave application itself.
+**Brave Conservative for macOS** is a manually maintained macOS configuration
+profile for Brave Browser.
 
-The project is inspired by the ideas behind [Better Brave Browser](https://github.com/NaeemBolchhi/better-brave-browser), but takes a more conservative approach.
+It is designed to disable optional Brave/Chromium features that a user may not
+need while deliberately preserving commonly used browser functionality.
 
-Instead of aggressively disabling browser functionality or forcing third-party extensions, this project focuses on:
-
-- Reducing unnecessary Brave services
-- Reducing optional telemetry and metrics
-- Disabling unused built-in features
-- Removing unnecessary autofill functionality
-- Keeping the user's existing browser configuration intact
-- Avoiding forced third-party extensions
-- Using macOS's supported configuration-profile mechanism
-
-> **Not affiliated with, endorsed by, or officially connected to Brave Software, Inc. or Better Brave Browser.**
-
----
-
-## Philosophy
-
-The project follows one simple principle:
+The project is inspired by the ideas behind
+[Better Brave Browser](https://github.com/NaeemBolchhi/better-brave-browser),
+but follows a more conservative philosophy:
 
 > **Remove what you don't use. Keep what you do.**
 
-Brave is already privacy-focused. This project is not intended to replace Brave's privacy model or turn Brave into a different browser.
+The profile uses macOS's configuration-profile mechanism and Brave/Chromium
+policies. It does **not** replace Brave, modify the Brave application binary,
+or install a custom browser build.
 
-Instead, it provides a conservative configuration layer for users who want a cleaner Brave installation.
+> **Not affiliated with, endorsed by, or officially connected to Brave
+> Software, Inc. or Better Brave Browser.**
 
-### Design goals
+---
 
-| Goal | Approach |
+# Quick Summary
+
+| Area | Status |
 |---|---|
-| Debloat Brave | Disable unused built-in services |
-| Reduce telemetry | Disable selected analytics and metrics |
-| Preserve functionality | Avoid policies that affect commonly used features |
-| Protect existing configuration | Do not modify browser databases |
-| Avoid extension bloat | No forced third-party extensions |
-| Easy rollback | Use a removable macOS configuration profile |
-| Update-friendly | Keep the Brave application unmodified |
+| Brave AI / Leo | **Disabled** |
+| Brave Wallet | **Disabled** |
+| Brave Rewards | **Disabled** |
+| Brave News | **Disabled** |
+| Brave Talk | **Disabled** |
+| Brave VPN | **Disabled** |
+| Web Discovery | **Disabled** |
+| Optional analytics / metrics | **Reduced** |
+| Brave Password Manager | **Disabled** |
+| Address Autofill | **Disabled** |
+| Credit-card Autofill | **Disabled** |
+| Payment-method queries | **Disabled** |
+| Third-party forced extensions | **None** |
+| Brave Sync | **Preserved** |
+| Tor | **Preserved** |
+| DNS | **Preserved** |
+| Notifications | **Preserved** |
+| Location | **Preserved** |
+| Google search suggestions | **Preserved** |
+| Bitwarden | **Preserved** |
+| Cookies / sessions | **Preserved** |
+| Wayback Machine | **Preserved** |
+| Existing extensions | **Preserved** |
 
 ---
 
@@ -60,38 +76,87 @@ Instead, it provides a conservative configuration layer for users who want a cle
 |---|---|
 | Version | `v1.0.0` |
 | Release date | `2026-08-28` |
-| Status | Initial release |
+| Release status | Initial public release |
 | Brave tested | `1.93.137` |
 | Chromium tested | `151.0.7922.169` |
 | macOS tested | `26.6.2` |
-| Architecture | Apple Silicon (`arm64`) |
+| Architecture tested | Apple Silicon (`arm64`) |
+| Profile format | macOS `.mobileconfig` |
+| Build status | **Manually maintained release artifact** |
 
-> **Compatibility note:** Brave and Chromium policies can change between releases. Always verify `brave://policy` after major Brave updates.
+> This release is a manually maintained `.mobileconfig` artifact. A
+> reproducible source-to-profile build system is planned for a future release.
+
+---
+
+# Why This Project Exists
+
+Brave contains many optional services and integrations that are useful to
+some users but unnecessary to others.
+
+Examples include:
+
+- Brave Rewards
+- Brave Wallet
+- Brave News
+- Brave Talk
+- Brave VPN
+- Brave AI / Leo
+- Web Discovery
+- Optional product analytics
+- Built-in password management
+- Browser autofill
+
+Instead of disabling everything indiscriminately, this project tries to
+separate:
+
+1. **Features that can safely be disabled for a particular user**
+2. **Features that should remain user-controlled**
+3. **Policies that should not be used because they would conflict with normal
+   browser workflows**
+4. **Policies that are unsupported or speculative**
+
+The result is intentionally conservative.
+
+---
+
+# Design Principles
+
+| Principle | Meaning |
+|---|---|
+| Conservative | Disable only features intentionally selected for removal |
+| Transparent | Document every policy and its user impact |
+| Reversible | Use a removable macOS configuration profile |
+| Non-invasive | Do not patch or replace Brave |
+| No forced extensions | Do not install third-party extensions through policy |
+| User control | Preserve important browser functionality |
+| Auditable | Policy behavior should be documented before adoption |
+| Maintainable | Re-check policies as Brave evolves |
 
 ---
 
 # What This Profile Changes
 
-## Disabled Features
+## Disabled Policies
 
-The following policies are explicitly disabled.
+The current release contains the following policies.
 
 | Category | Policy | Value | Effect |
 |---|---|---:|---|
 | AI | `BraveAIChatEnabled` | `false` | Disables Brave AI / Leo |
 | AI | `BuiltInAIAPIsEnabled` | `false` | Disables built-in AI APIs |
 | AI | `DevToolsGenAiSettings` | `2` | Disables DevTools AI |
-| AI | `GenAILocalFoundationalModelSettings` | `1` | Prevents local GenAI model download and can remove an existing local model |
+| AI | `GenAILocalFoundationalModelSettings` | `1` | Prevents local GenAI model download and may remove an existing local model |
 | Wallet | `BraveWalletDisabled` | `true` | Disables Brave Wallet |
 | Rewards | `BraveRewardsDisabled` | `true` | Disables Brave Rewards |
 | News | `BraveNewsDisabled` | `true` | Disables Brave News |
 | Communication | `BraveTalkDisabled` | `true` | Disables Brave Talk |
 | VPN | `BraveVPNDisabled` | `true` | Disables Brave VPN |
 | Web Discovery | `BraveWebDiscoveryEnabled` | `false` | Disables Web Discovery |
-| Analytics | `BraveP3AEnabled` | `false` | Disables P3A |
+| Analytics | `BraveP3AEnabled` | `false` | Disables Brave P3A |
 | Analytics | `BraveStatsPingEnabled` | `false` | Disables Brave Stats Ping |
-| Analytics | `MetricsReportingEnabled` | `false` | Disables Chromium metrics reporting |
-| Safe Browsing | `SafeBrowsingExtendedReportingEnabled` | `false` | Disables extended reporting |
+| Metrics | `MetricsReportingEnabled` | `false` | Disables Chromium metrics reporting |
+| Safe Browsing | `SafeBrowsingExtendedReportingEnabled` | `false` | Disables extended Safe Browsing reporting |
 | Feedback | `UserFeedbackAllowed` | `false` | Disables browser feedback |
 | Promotions | `PromotionalTabsEnabled` | `false` | Disables promotional tabs* |
 | Passwords | `PasswordManagerEnabled` | `false` | Disables Brave Password Manager |
@@ -99,78 +164,121 @@ The following policies are explicitly disabled.
 | Autofill | `AutofillCreditCardEnabled` | `false` | Disables credit-card autofill |
 | Payments | `PaymentMethodQueryEnabled` | `false` | Disables payment-method queries |
 
-\* `PromotionalTabsEnabled` is currently reported as **Deprecated** and may stop having an effect in a future Brave release.
+\* `PromotionalTabsEnabled` is currently deprecated and may stop having an
+effect in a future Brave release.
+
+---
+
+# Brave vs. Chromium Policies
+
+The profile contains both Brave-specific and Chromium-derived policies.
+
+## Brave-specific policies
+
+| Policy | Purpose |
+|---|---|
+| `BraveAIChatEnabled` | Brave AI / Leo |
+| `BraveWalletDisabled` | Brave Wallet |
+| `BraveRewardsDisabled` | Brave Rewards |
+| `BraveNewsDisabled` | Brave News |
+| `BraveTalkDisabled` | Brave Talk |
+| `BraveVPNDisabled` | Brave VPN |
+| `BraveWebDiscoveryEnabled` | Web Discovery |
+| `BraveP3AEnabled` | Brave P3A |
+| `BraveStatsPingEnabled` | Brave statistics ping |
+
+## Chromium policies
+
+| Policy | Purpose |
+|---|---|
+| `BuiltInAIAPIsEnabled` | Built-in Chromium AI APIs |
+| `DevToolsGenAiSettings` | DevTools AI |
+| `GenAILocalFoundationalModelSettings` | Local GenAI model |
+| `MetricsReportingEnabled` | Chromium metrics |
+| `SafeBrowsingExtendedReportingEnabled` | Extended Safe Browsing reporting |
+| `UserFeedbackAllowed` | Browser feedback |
+| `PasswordManagerEnabled` | Built-in password manager |
+| `AutofillAddressEnabled` | Address autofill |
+| `AutofillCreditCardEnabled` | Credit-card autofill |
+| `PaymentMethodQueryEnabled` | Payment-method queries |
+
+Keeping these groups separate helps users understand which behavior comes from
+Brave and which comes from the Chromium policy framework.
 
 ---
 
 # Intentionally Preserved
 
-This profile deliberately avoids controlling several browser features.
+A key part of this project is what it **does not** manage.
 
-| Feature | Status |
-|---|---|
-| Brave Sync | Preserved |
-| Tor | Preserved |
-| Notifications | Preserved |
-| Location | Preserved |
-| DNS | Preserved |
-| Google search suggestions | Preserved |
-| Cookies | Preserved |
-| Website sessions | Preserved |
-| Bookmarks | Preserved |
-| History | Preserved |
-| Existing extensions | Preserved |
-| Bitwarden | Preserved |
-| Wayback Machine | Preserved |
+The following features are intentionally left outside the profile.
 
-This is a core design principle of the project.
+| Feature | Status | Reason |
+|---|---|---|
+| Brave Sync | Preserved | User-controlled |
+| Tor | Preserved | User-controlled |
+| Notifications | Preserved | User-controlled |
+| Location | Preserved | User-controlled |
+| DNS | Preserved | User-controlled |
+| Google search suggestions | Preserved | User preference |
+| Cookies | Preserved | Avoid session/login changes |
+| Website sessions | Preserved | Avoid unnecessary re-login behavior |
+| Bookmarks | Preserved | No profile-data modification |
+| History | Preserved | No profile-data modification |
+| Existing extensions | Preserved | User-controlled |
+| Bitwarden | Preserved | Dedicated password manager |
+| Wayback Machine | Preserved | Useful browser functionality |
 
 ---
 
 # No Forced Extensions
 
-This profile does **not** install or force any third-party extensions.
+This project deliberately does **not** force-install third-party extensions.
 
-It intentionally excludes:
+It does **not** install:
 
-- **I Still Don't Care About Cookies**
-- **DuckDuckGo Search & Tracker Protection**
-- **Tabliss**
+- I Still Don't Care About Cookies
+- DuckDuckGo Search & Tracker Protection
+- Tabliss
 - Any other third-party extension
 
-Users should be able to decide which extensions they trust and install.
+This is intentional.
 
-There is no extension force-install policy in this configuration.
+Users should decide which extensions they trust and install.
+
+There is no extension force-install policy in the current release.
 
 ---
 
 # Bitwarden
 
-Brave's built-in Password Manager is disabled because this configuration is designed for users who prefer a dedicated password manager such as [Bitwarden](https://bitwarden.com/).
+The built-in Brave Password Manager is disabled because this project is suitable
+for users who prefer a dedicated password manager such as
+[Bitwarden](https://bitwarden.com/).
 
-The profile does **not** disable or modify Bitwarden.
+The profile does **not** manage or disable Bitwarden.
 
 ### Intended setup
 
 ```text
-Brave Password Manager
-        │
-        ▼
-       OFF
+┌──────────────────────────┐
+│ Brave Password Manager   │
+│            OFF           │
+└──────────────────────────┘
 
-Bitwarden
-        │
-        ▼
-        ON
+┌──────────────────────────┐
+│ Bitwarden                │
+│            ON            │
+└──────────────────────────┘
 ```
 
-Bitwarden's extension remains under the user's control.
+Bitwarden remains a normal user-installed browser extension.
 
 ---
 
 # Autofill
 
-The profile disables Brave's built-in autofill and payment-related mechanisms:
+The profile disables Brave's built-in autofill/payment-related mechanisms.
 
 | Feature | Status |
 |---|---|
@@ -178,27 +286,34 @@ The profile disables Brave's built-in autofill and payment-related mechanisms:
 | Credit-card autofill | Disabled |
 | Payment-method queries | Disabled |
 
-This is intended for users who do not want Brave to maintain or suggest this information.
+This is intended for users who do not want Brave to remember or suggest this
+information.
+
+This project does not attempt to control Bitwarden's own autofill behavior.
 
 ---
 
 # Sidebar
 
-The Brave Sidebar is intentionally **not controlled by this profile**.
+The Brave Sidebar is intentionally **not controlled** by the profile.
 
-The Sidebar can be turned off through Brave's normal settings, but this project does not use an unsupported or invented enterprise policy to remove the Sidebar entry from Brave's menu.
+The Sidebar can be turned off through Brave's normal user interface.
 
-This is intentional.
+However, this project does not add an unsupported or invented policy intended
+to remove the Sidebar item from Brave's browser menu.
 
-> Unsupported policies are not included merely because they appear in unofficial guides or configuration files.
+> Unsupported policies are not included merely because they appear in
+> unofficial guides or configuration files.
 
 ---
 
 # How It Works
 
-This project does **not** modify the Brave application.
+The project uses macOS configuration profiles and browser policy settings.
 
-It does not patch or replace:
+It does **not** modify the Brave application itself.
+
+### This project does not modify
 
 - `Brave Browser.app`
 - Brave executables
@@ -208,7 +323,7 @@ It does not patch or replace:
 - Login/session data
 - Brave Sync data
 
-Instead, macOS installs a configuration profile containing browser policies.
+### Architecture
 
 ```text
 ┌─────────────────────────────┐
@@ -217,7 +332,7 @@ Instead, macOS installs a configuration profile containing browser policies.
                │
                ▼
 ┌─────────────────────────────┐
-│       Brave Policies        │
+│       Browser Policies      │
 └──────────────┬──────────────┘
                │
                ▼
@@ -226,7 +341,7 @@ Instead, macOS installs a configuration profile containing browser policies.
 └─────────────────────────────┘
 ```
 
-Brave itself remains the normal official Brave Browser application.
+Brave remains the normal official Brave Browser application.
 
 ---
 
@@ -236,26 +351,18 @@ Brave itself remains the normal official Brave Browser application.
 
 | Requirement | Details |
 |---|---|
-| Operating System | macOS |
+| Operating system | macOS |
 | Browser | Brave Browser |
 | CPU | Intel or Apple Silicon |
-| Permissions | Ability to install configuration profiles |
+| Permission | Ability to install configuration profiles |
 
 ---
 
-## 1. Install Brave
+## 1. Back Up Brave
 
-Install Brave normally if it is not already installed.
+A backup is strongly recommended before installing a configuration profile.
 
-Do not replace the Brave application with a modified binary.
-
----
-
-## 2. Back Up Your Brave Profile
-
-Before installing the configuration profile, create a backup.
-
-Quit Brave completely:
+Completely quit Brave:
 
 ```text
 Cmd + Q
@@ -268,36 +375,37 @@ cp -a "$HOME/Library/Application Support/BraveSoftware/Brave-Browser" \
 "$HOME/Desktop/Brave-Browser-Backup"
 ```
 
-You should now have:
+Verify:
 
 ```text
 Desktop/
 └── Brave-Browser-Backup/
 ```
 
-Keep this backup until you have verified that everything works correctly.
+Keep the backup until all tests pass.
 
 ---
 
-## 3. Download the Configuration Profile
+## 2. Download the Profile
 
-Download the latest `.mobileconfig` file from the [Releases](../../releases) section.
+Download the latest `.mobileconfig` file from the
+[GitHub Releases](../../releases) page.
 
-Example:
+Example filename:
 
 ```text
 Brave-Conservative-macOS-v1.0.0.mobileconfig
 ```
 
-> **Always inspect a configuration profile before installing it.**
+> Review the profile before installing it.
 
 ---
 
-## 4. Install the Profile
+## 3. Install the Profile
 
 Double-click the downloaded `.mobileconfig` file.
 
-macOS should display a message indicating that the configuration profile has been downloaded.
+macOS will indicate that the configuration profile has been downloaded.
 
 Open:
 
@@ -309,11 +417,11 @@ System Settings
 
 Select the Brave Conservative profile.
 
-Review the profile before selecting **Install**.
+Review the profile contents and then choose **Install**.
 
 ---
 
-# Verify Installation
+# Verification
 
 After installation, open Brave and visit:
 
@@ -327,13 +435,15 @@ Select:
 Reload policies
 ```
 
-The policies should appear under the browser policy section.
+The installed policies should appear with values matching the release profile.
 
-### Expected values
+### Expected policy values
 
 | Policy | Expected value |
 |---|---:|
 | `BraveAIChatEnabled` | `false` |
+| `BuiltInAIAPIsEnabled` | `false` |
+| `DevToolsGenAiSettings` | `2` |
 | `BraveNewsDisabled` | `true` |
 | `BraveRewardsDisabled` | `true` |
 | `BraveWalletDisabled` | `true` |
@@ -347,9 +457,8 @@ The policies should appear under the browser policy section.
 | `AutofillAddressEnabled` | `false` |
 | `AutofillCreditCardEnabled` | `false` |
 | `PaymentMethodQueryEnabled` | `false` |
-| `DevToolsGenAiSettings` | `2` |
 
-A correctly installed macOS policy should normally show:
+A correctly installed managed policy should normally show:
 
 ```text
 Source: Platform
@@ -360,54 +469,30 @@ Status: OK
 
 ---
 
-# Verify Important Browser Functions
+# Functional Verification
 
-The profile intentionally does not control these features.
+After installation, verify the features intentionally left outside the profile.
 
-After installation, verify them manually:
-
-| Feature | Expected behavior |
+| Test | Expected result |
 |---|---|
 | Brave Sync | Existing Sync configuration remains available |
-| Tor | Private Window with Tor continues to work |
-| Bitwarden | Extension continues to work |
-| DNS | Existing DNS configuration remains unchanged |
-| Google suggestions | Search suggestions continue to appear |
-| Notifications | Website notifications continue to work |
-| Location | Website location permissions continue to work |
-| Cookies | Existing sessions remain available |
-| Extensions | Existing extensions remain installed |
-| Bookmarks | Existing bookmarks remain available |
+| Tor | Tor Private Window still works |
+| Bitwarden | Extension still works |
+| DNS | Existing DNS behavior remains |
+| Google search suggestions | Suggestions still appear |
+| Notifications | Website notifications still work |
+| Location | Website location permissions still work |
+| Cookies | Existing sessions remain |
+| Extensions | Existing extensions remain |
+| Bookmarks | Existing bookmarks remain |
 
 > **Do not reset Brave Sync while testing.**
 
 ---
 
-# What This Profile Does NOT Do
+# Safety and Data
 
-This project does not:
-
-- Modify Brave's application binary
-- Patch Brave's source code
-- Remove Brave features from the executable
-- Install third-party extensions
-- Delete browsing history
-- Delete cookies
-- Delete bookmarks
-- Reset Brave Sync
-- Disable Tor
-- Disable DNS
-- Disable notifications
-- Disable location
-- Disable Google search suggestions
-- Disable Bitwarden
-- Disable Safe Browsing itself
-
----
-
-# Data Safety
-
-The profile is designed not to intentionally delete normal Brave user data.
+The configuration profile does not intentionally delete normal Brave user data.
 
 It does not target:
 
@@ -419,49 +504,54 @@ It does not target:
 - Existing extensions
 - Bitwarden data
 
-### Local AI model exception
+## Local AI model exception
 
-The `GenAILocalFoundationalModelSettings` policy affects Chromium's local GenAI model.
+The `GenAILocalFoundationalModelSettings` policy is different from a normal
+feature toggle.
 
-It prevents the model from being downloaded and can remove an existing local foundational model.
+It prevents the local foundational AI model from being downloaded and may
+remove an existing local model.
 
-This does **not** mean that your normal Brave browsing profile is deleted.
+This does **not** mean that the normal Brave browsing profile is deleted.
 
-As always, maintain a backup before making major browser changes.
+A backup is still recommended before installation.
 
 ---
 
-# Login and Session Behavior
+# Login and Re-login Behavior
 
-This profile does not intentionally clear cookies or website sessions.
+The profile does not intentionally clear cookies or website sessions.
 
-Therefore, installing or removing the profile should not inherently require users to log into websites again.
+Therefore, installing or removing the profile should not inherently require
+users to log into websites again.
 
-However:
+However, session invalidation can still occur independently because:
 
-- Websites can independently expire sessions.
+- Websites can expire sessions.
+- Websites can require a new login for security reasons.
 - Browser updates can change behavior.
-- Individual websites may invalidate sessions for unrelated reasons.
+- Account providers can invalidate sessions.
 
-Brave Sync is not disabled or reset by this profile.
+The profile itself does not reset Brave Sync.
 
 ---
 
 # Brave Updates
 
-Brave itself can continue receiving normal updates.
+Brave remains independently updateable because this project does not modify the
+Brave application.
 
-The configuration profile and the Brave application are separate.
+However, policies are not permanent APIs.
 
-A future Brave release may:
+A future Brave/Chromium release may:
 
-1. Continue supporting the existing policies.
+1. Continue supporting a policy.
 2. Deprecate a policy.
 3. Replace a policy.
-4. Change policy behavior.
+4. Change a policy's behavior.
 5. Remove a policy.
 
-Therefore, after a major Brave update:
+Therefore, after a major browser update:
 
 ```text
 Brave Update
@@ -473,19 +563,38 @@ brave://policy
 Reload policies
      │
      ▼
-Check Status
+Check policy status
      │
      ▼
-Verify important features
+Run functional tests
 ```
 
-Do not assume that every policy will remain supported indefinitely.
+Do not assume that every policy in this release will remain supported forever.
+
+---
+
+# Deprecated Policies
+
+Some policies may eventually become deprecated.
+
+For example:
+
+```text
+PromotionalTabsEnabled
+```
+
+is currently treated as deprecated by the tested Brave release.
+
+A future release may ignore it.
+
+When a policy becomes obsolete, it should be reviewed and removed or replaced in
+a future release rather than relying on undocumented behavior.
 
 ---
 
 # Removing the Profile
 
-To remove the configuration:
+To remove the profile:
 
 ```text
 System Settings
@@ -493,15 +602,9 @@ System Settings
     └── Device Management
 ```
 
-Select:
+Select the installed Brave Conservative profile and remove it.
 
-```text
-Brave Conservative for macOS
-```
-
-Then remove the profile.
-
-After removal:
+Then:
 
 1. Quit Brave.
 2. Reopen Brave.
@@ -512,22 +615,14 @@ brave://policy
 ```
 
 4. Select **Reload policies**.
-5. Confirm that the managed policies have disappeared.
+5. Confirm the managed policies are gone.
 
-Removing the profile does **not** mean resetting Brave.
-
-It removes the policy layer.
+Removing the profile removes the policy layer. It is not the same as resetting
+Brave or deleting the browser profile.
 
 ---
 
-# Backup and Recovery
-
-Before installing a new profile version, create a fresh backup:
-
-```bash
-cp -a "$HOME/Library/Application Support/BraveSoftware/Brave-Browser" \
-"$HOME/Desktop/Brave-Browser-Backup"
-```
+# Recovery
 
 If something behaves unexpectedly:
 
@@ -535,17 +630,19 @@ If something behaves unexpectedly:
 2. Remove the configuration profile.
 3. Reopen Brave.
 4. Check `brave://policy`.
-5. Restore the Brave profile backup only if necessary.
+5. Verify that the policies have disappeared.
+6. Restore the Brave profile backup only if necessary.
 
-Do not immediately delete your backup.
+Keep the backup until the system has been fully tested.
 
 ---
 
 # Security Model
 
-This project uses macOS configuration profiles rather than modifying the Brave application.
+The project uses macOS configuration policies instead of modifying Brave's
+binary.
 
-| Approach | Project |
+| Approach | Used by this project |
 |---|---:|
 | Modify Brave binary | No |
 | Patch application files | No |
@@ -553,55 +650,232 @@ This project uses macOS configuration profiles rather than modifying the Brave a
 | Install unknown browser build | No |
 | Force third-party extensions | No |
 | Use macOS policy system | Yes |
-| Reversible | Yes |
-| Brave updates normally | Yes |
-| Intentionally delete user data | No |
+| Removable | Yes |
+| Brave application remains updateable | Yes |
+| Intentionally delete normal user data | No |
 
-### Security recommendation
+### Important
 
-Always inspect `.mobileconfig` files before installing them.
+A `.mobileconfig` profile is a privileged configuration mechanism.
 
-Never install a configuration profile from an untrusted source.
+Users should review the profile before installation and should only install
+profiles from sources they trust.
 
 ---
 
-# Policy Design Principles
+# Threat Model
 
-A policy should only be added when its behavior is understood.
+This project primarily targets:
 
-Before adding a new policy, document:
+- Unused built-in Brave features
+- Optional Brave services
+- Optional product analytics
+- Browser metrics
+- Promotional browser functionality
+- Built-in password management when a dedicated password manager is used
+- Built-in address/payment autofill
+- Unwanted forced extensions in alternative configurations
 
-| Requirement | Description |
+This project does **not** claim to protect against:
+
+- Malware
+- Browser vulnerabilities
+- Malicious extensions
+- Compromised websites
+- Operating-system compromise
+- Account compromise
+- Network-level surveillance
+- All browser fingerprinting
+- All forms of tracking
+
+This is a configuration/debloat project, not a complete security solution.
+
+---
+
+# Policy Provenance
+
+Every policy included in the profile should be backed by one of:
+
+1. Official Brave documentation
+2. Official Chromium policy documentation
+3. Brave source code
+4. Chromium source code
+5. A documented, reproducible behavior observed in the supported release
+
+Unsupported or speculative policy names should not be added.
+
+When a policy is changed, its source and expected behavior should be reviewed
+again.
+
+---
+
+# Compatibility
+
+Current release testing:
+
+| Brave | Chromium | macOS | Architecture | Status |
+|---|---|---|---|---|
+| `1.93.137` | `151.0.7922.169` | `26.6.2` | Apple Silicon | Tested |
+
+Future versions should be considered:
+
+| Status | Meaning |
 |---|---|
-| Policy name | Exact policy identifier |
-| Supported version | Brave/Chromium versions |
-| Function | What the policy changes |
-| Data impact | Whether user data can be affected |
-| Session impact | Whether login/session state can change |
-| Update behavior | Whether future updates may affect it |
-| Source | Official documentation or source-code evidence |
+| Tested | Explicitly tested with this project version |
+| Untested | No validation performed |
+| Incompatible | Known policy or behavior conflict |
 
-Unsupported or speculative policies should not be added.
+> **Untested does not mean incompatible.**
 
 ---
 
-# Versioning
+# Release Artifacts
 
-The project follows Semantic Versioning where practical:
+Each public release should contain:
 
 ```text
-MAJOR.MINOR.PATCH
+Brave-Conservative-macOS-vX.Y.Z.mobileconfig
 ```
 
 Example:
 
 ```text
-v1.0.0
+Brave-Conservative-macOS-v1.0.0.mobileconfig
+```
+
+Future releases may also publish:
+
+```text
+SHA256SUMS
+```
+
+so users can verify downloaded artifacts.
+
+---
+
+# Current Build Model
+
+The current release is a **manually maintained `.mobileconfig` artifact**.
+
+At present, the repository does not claim that the profile can be reproduced
+automatically from a source policy definition.
+
+The planned architecture is:
+
+```text
+Policy source
+     │
+     ▼
+Build script
+     │
+     ▼
+.mobileconfig
+     │
+     ▼
+Validation
+     │
+     ▼
+GitHub Release
+```
+
+A future release may add automated profile generation and validation.
+
+---
+
+# Planned Improvements
+
+## v1.x
+
+- Add machine-readable policy definitions
+- Add policy provenance links
+- Add detailed policy documentation
+- Add compatibility documentation
+- Add installation screenshots
+- Add testing documentation
+- Rename release artifacts consistently
+
+## v2.x
+
+- Add reproducible profile generation
+- Add automated `.mobileconfig` validation
+- Add protected-policy checks
+- Add GitHub Actions CI
+- Add SHA-256 release checksums
+- Add automated release validation
+
+---
+
+# Protected Features
+
+The following are intentionally protected from accidental policy changes:
+
+```text
+Tor
+DNS
+Notifications
+Location
+Google search suggestions
+Brave Sync
+Wayback Machine
+Existing extensions
+```
+
+Future contributions should not disable these features without an explicit
+design discussion and documented justification.
+
+---
+
+# Contributing
+
+Contributions are welcome.
+
+Before proposing a new policy, document:
+
+| Requirement | Required information |
+|---|---|
+| Policy name | Exact policy identifier |
+| Vendor | Brave or Chromium |
+| Supported version | Brave/Chromium version |
+| Function | What the policy changes |
+| User impact | What users lose/gain |
+| Data impact | Whether user data can be affected |
+| Session impact | Whether logins/sessions may change |
+| Update behavior | Whether future browser updates may affect it |
+| Source | Official documentation or source code |
+
+Unsupported or speculative policies should not be added.
+
+---
+
+# Security Policy
+
+If you discover a policy that:
+
+- weakens browser security,
+- unexpectedly affects user data,
+- changes authentication behavior,
+- installs an extension,
+- disables a protected feature,
+- or behaves differently from the documentation,
+
+please report it through the project's GitHub issue tracker.
+
+Do not publish sensitive information in a public issue.
+
+---
+
+# Versioning
+
+This project follows Semantic Versioning where practical:
+
+```text
+MAJOR.MINOR.PATCH
 ```
 
 ### MAJOR
 
-Significant changes to the project's policy philosophy or compatibility.
+Changes to the project's policy philosophy or compatibility that require
+significant review.
 
 ### MINOR
 
@@ -609,7 +883,7 @@ New policies or meaningful configuration changes.
 
 ### PATCH
 
-Documentation changes, compatibility fixes, or minor policy corrections.
+Documentation corrections, compatibility fixes, and minor policy corrections.
 
 ---
 
@@ -662,14 +936,29 @@ Initial macOS configuration profile.
 
 ### Deliberately excluded
 
+- I Still Don't Care About Cookies
+- DuckDuckGo Search & Tracker Protection
+- Tabliss
 - Forced third-party extensions
-- Sidebar policies
-- Unsupported Brave policies
+- Sidebar policy
+- Unsupported or speculative policies
 - Brave application modifications
 
 ---
 
 # Repository Structure
+
+The current release is intentionally simple:
+
+```text
+brave-conservative-macos/
+│
+├── README.md
+│
+└── Brave-Conservative-macOS-v1.0.0.mobileconfig
+```
+
+The planned project structure is:
 
 ```text
 brave-conservative-macos/
@@ -677,32 +966,28 @@ brave-conservative-macos/
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
+├── SECURITY.md
 │
 ├── profiles/
 │   └── Brave-Conservative-macOS-v1.0.0.mobileconfig
 │
-└── docs/
-    ├── POLICIES.md
-    └── COMPATIBILITY.md
+├── policies/
+│   ├── brave.yaml
+│   └── chromium.yaml
+│
+├── scripts/
+│   ├── build_profile.py
+│   └── validate_profile.py
+│
+├── docs/
+│   ├── POLICIES.md
+│   ├── COMPATIBILITY.md
+│   └── TESTING.md
+│
+└── .github/
+    └── workflows/
+        └── validate.yml
 ```
-
----
-
-# Contributing
-
-Contributions are welcome.
-
-Before proposing a new policy, please provide:
-
-1. Exact policy name
-2. Supported Brave/Chromium version
-3. What the policy changes
-4. Whether it affects existing user data
-5. Whether it affects login/session state
-6. Whether it survives Brave updates
-7. Official documentation or source-code evidence
-
-Unsupported or speculative policies should not be added.
 
 ---
 
@@ -712,8 +997,8 @@ This project is provided **as-is**, without warranty.
 
 Brave Browser and related trademarks belong to Brave Software, Inc.
 
-This project is an independent configuration project and is not affiliated
-with or endorsed by Brave Software, Inc. or Better Brave Browser.
+This project is independent and is not affiliated with or endorsed by
+Brave Software, Inc. or Better Brave Browser.
 
 Always review configuration profiles before installing them.
 
