@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadUUID</key>
+	<string>359E3E21-341D-48B1-B1C5-2D676DD1C91F</string>
+	<key>PayloadDisplayName</key>
+	<string>Custom Brave Debloat - Shovon</string>
+	<key>PayloadDescription</key>
+	<string>Conservative Brave policies based on Better Brave Browser, customized to preserve Sync, Tor, notifications, location, DNS, Google suggestions, Wayback Machine, cookies, sessions, and existing extensions.</string>
+	<key>PayloadIdentifier</key>
+	<string>com.brave.Browser.custom-debloat</string>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadIdentifier</key>
+			<string>com.brave.Browser.custom-debloat</string>
+			<key>PayloadType</key>
+			<string>com.brave.Browser</string>
+			<key>PayloadUUID</key>
+			<string>22E66A85-673F-410E-93DB-F1AB1201A793</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadEnabled</key>
+			<true/>
+			<key>BraveAIChatEnabled</key>
+			<false/>
+			<key>BuiltInAIAPIsEnabled</key>
+			<false/>
+			<key>GenAILocalFoundationalModelSettings</key>
+			<integer>1</integer>
+			<key>DevToolsGenAiSettings</key>
+			<integer>2</integer>
+			<key>BraveWalletDisabled</key>
+			<true/>
+			<key>BraveRewardsDisabled</key>
+			<true/>
+			<key>BraveNewsDisabled</key>
+			<true/>
+			<key>BraveTalkDisabled</key>
+			<true/>
+			<key>BraveVPNDisabled</key>
+			<true/>
+			<key>BraveWebDiscoveryEnabled</key>
+			<false/>
+			<key>BraveP3AEnabled</key>
+			<false/>
+			<key>BraveStatsPingEnabled</key>
+			<false/>
+			<key>MetricsReportingEnabled</key>
+			<false/>
+			<key>SafeBrowsingExtendedReportingEnabled</key>
+			<false/>
+			<key>UserFeedbackAllowed</key>
+			<false/>
+			<key>PromotionalTabsEnabled</key>
+			<false/>
+			<key>PasswordManagerEnabled</key>
+			<false/>
+			<key>AutofillAddressEnabled</key>
+			<false/>
+			<key>AutofillCreditCardEnabled</key>
+			<false/>
+			<key>PaymentMethodQueryEnabled</key>
+			<false/>
+		</dict>
+	</array>
+</dict>
+</plist>
